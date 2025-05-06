@@ -3,7 +3,7 @@
 ## Colors configuration -------------------------------------
 
 [colors.primary]
-background = "#1e222a"
+background = "#1c1c1c" #"#1e222a"
 foreground = "#c8ccd4"
 
 [colors.normal]
