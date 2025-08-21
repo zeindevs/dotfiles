@@ -84,10 +84,10 @@ title_align center
 for_window [class=".*"] title_format "%class | %title"
 
 ## Enable window icons for all windows
-for_window [all] title_window_icon off
+for_window [all] title_window_icon on
 
 ## Enable window icons for all windows with extra horizontal padding
-#for_window [all] title_window_icon padding 5px
+for_window [all] title_window_icon padding 5px
 
 #------
 
@@ -123,7 +123,7 @@ for_window [all] title_window_icon off
 ## container is the only container on its workspace and the gaps to the screen edge are 0.
 ##
 ## Syntax: hide_edge_borders none|vertical|horizontal|both|smart|smart_no_gaps
-hide_edge_borders none
+hide_edge_borders smart
 
 #------
 
@@ -134,7 +134,7 @@ hide_edge_borders none
 ## window and screen edge is 0.
 ##
 ## Syntax: smart_borders on|off|no_gaps
-#smart_borders on
+smart_borders on
 
 #------
 
