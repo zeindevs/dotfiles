@@ -8,30 +8,42 @@ export SANIC_NO_UJSON=true
 export QT_QPA_PLATFORMTHEME=qt5ct
 export NVM_DIR="${HOME}/.nvm"
 export ANDROID_SDK=/opt/android-sdk
-export ANDROID_NDK=$ANDROID_SDK/ndk/25.1.8937393
+export ANDROID_NDK=$ANDROID_SDK/ndk/27.1.12297006
 export JAVA_HOME=/usr/lib/jvm/default
 # export JAVA_HOME=${HOME}/graalvm-jdk-21.0.5
 export GOPATH=$HOME/go
-export EMSCRIPTEN_SDK=/home/zeindevs/emsdk
+export EMSCRIPTEN_SDK=$HOME/emsdk
 export REPO_OS_OVERRIDE=linux
 export WINEPATH=$HOME/wine
 export PSPDEV=/usr/local/pspdev
 export NVM_SYMLINK_CURRENT=true
 export NIX_PATH=$HOME/.nix-defexpr/channels:/nix/var/nix/profiles/per-user/$USER/channels
+export GEM_HOME=$HOME/.local/share/gem
+export CLOUDSDK_ROOT_DIR=/opt/google-cloud-cli
+export CLOUDSDK_PYTHON=/usr/bin/python
+export CLOUDSDK_PYTHON_ARGS='-S -W ignore'
+export GOOGLE_CLOUD_SDK_HOME=$CLOUDSDK_ROOT_DIR
+export DOTNET_RUNTIME_ID=linux-x64
 export PATH=$PATH:$HOME/.symfony5/bin
 export PATH=$PATH:$EMSCRIPTEN_SDK
 export PATH=$PATH:$EMSCRIPTEN_SDK/upstream/emscripten
 export PATH=$PATH:$PSPDEV/bin
 export PATH=$PATH:$JAVA_HOME/bin
+export PATH=$PATH:$HOME/.gradle/wrapper/dists/gradle-8.14.3-bin/cv11ve7ro1n3o1j4so8xd9n66/gradle-8.14.3/bin
 export PATH=$PATH:$GOPATH/bin
 export PATH=$PATH:$ANDROID_SDK/tools/bin
 export PATH=$PATH:$ANDROID_SDK/platform-tools
 export PATH=$PATH:$HOME/flutter/bin
 export PATH=$PATH:$HOME/.local/bin
 export PATH=$PATH:$HOME/.cargo/bin
-export PATH=$PATH:$HOME/.local/share/gem/ruby/3.2.0/bin
+export PATH=$PATH:$HOME/.local/share/gem/ruby/3.3.0/bin
 export PATH=$PATH:$WINEPATH/bin
 export PATH=$PATH:$HOME/.docker/cli-plugins
+# export PATH=$PATH:$HOME/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin
+# export PATH=$PATH:$HOME/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+export PATH=$CLOUDSDK_ROOT_DIR/bin:$PATH
+export PATH="$PATH:$HOME/.dotnet/tools"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -99,7 +111,10 @@ zstyle ':omz:update' mode disabled  # disable automatic updates
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git)
+plugins=(
+    git
+    zsh-autosuggestions
+)
 
 source $ZSH/oh-my-zsh.sh
 source /usr/share/nvm/init-nvm.sh
@@ -163,24 +178,63 @@ alias ohmyzsh="thunar ~/.oh-my-zsh"
 # ls
 alias l='ls -lh'
 alias ll='ls -lah'
+alias llr='ls -lhtr'
 alias la='ls -A'
 alias lm='ls -m'
 alias lr='ls -R'
 alias lg='ls -l --group-directories-first'
+
+# rm
+alias rmf='rm -rf'
 
 # git
 alias gcl='git clone --depth 1'
 alias gi='git init'
 alias ga='git add'
 alias gc='git commit -m'
-alias gp='git push origin master'
+alias gp='git push origin main'
+
+# xclip
+alias xcp='xclip -selection clipboard'
+alias xco='xclip -selection clipboard -o'
+
+# pacman
+alias pacf="pacman -Slq | fzf --multi --preview 'pacman -Si {1}'"
+alias pacrm="pacman -Slq | fzf --multi --preview 'pacman -Si {1}' | xargs -ro sudo pacman -Rns"
+
+# yay
+alias yayf="yay -Slq | fzf --multi --preview 'yay -Si {1}'"
+alias yayrm="yay -Slq | fzf --multi --preview 'yay -Si {1}' | xargs -ro yay -Rns"
 
 eval "$(zoxide init zsh)"
 if [ "$TMUX" = "" ]; then tmux; fi
 
 # bun completions
-[ -s "/home/zeindevs/.bun/_bun" ] && source "/home/zeindevs/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Shopify Hydrogen alias to local projects
+alias h2='$(npm prefix -s)/node_modules/.bin/shopify hydrogen'
+
+# AWS Minio
+alias awsminio="aws --profile minio --endpoint-url http://localhost:9000"
+
+# ESP IDF
+alias esptool="python $HOME/.arduino15/packages/esp32/tools/esptool_py/4.5.1/esptool.py"
+
+# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
+export PATH="$PATH:$HOME/.rvm/bin"
+
+# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
+export PATH="$PATH:$HOME/.rvm/bin"
+
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
