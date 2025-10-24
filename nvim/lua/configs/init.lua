@@ -42,7 +42,6 @@ require("nvim-ts-autotag").setup {
 -- local venv_selector = require "venv-selector"
 
 require("venv-selector").setup {
-  -- Your options go here
   name = ".venv",
   auto_refresh = false,
   stay_on_this_version = true,
@@ -57,6 +56,15 @@ require("dap-go").setup {}
 require("dapui").setup {}
 
 require("render-markdown").setup {}
+
+require("supermaven-nvim").setup {
+  keymaps = {
+    accept_suggestion = "<Tab>",
+    clear_suggestion = "<C-]>",
+    accept_word = "<C-i>",
+  },
+  disable_default = true, -- disable it by default
+}
 
 local dap, dapui = require "dap", require "dapui"
 dap.adapters.gdb = {

@@ -196,21 +196,73 @@ return {
       "nvim-treesitter/nvim-treesitter",
       "marilari88/neotest-vitest",
       "nvim-neotest/neotest-python",
-      "nvim-neotest/neotest-go",
+      "fredrikaverpil/neotest-golang",
+      "arthur944/neotest-bun",
+      "olimorris/neotest-phpunit"
     },
     config = function()
       require("neotest").setup {
         adapters = {
           require "neotest-vitest",
           require "neotest-python",
-          require "neotest-go" {
+          require "neotest-golang" {
             args = { "-count=1" },
           },
+          require "neotest-bun",
+          require "neotest-phpunit"
         },
       }
     end,
   },
 
+  {
+    "onsails/lspkind.nvim",
+    event = "VeryLazy",
+    config = function()
+      require "configs.lspkind"
+    end,
+  },
+
+  {
+    "rachartier/tiny-inline-diagnostic.nvim",
+    event = "VeryLazy", -- Or `LspAttach`
+    priority = 1000, -- needs to be loaded in first
+    config = function()
+      require "configs.tiny-inline-diagnostic"
+    end,
+  },
+
+  {
+    "hrsh7th/nvim-cmp",
+    dependencies = {
+      {
+        "supermaven-inc/supermaven-nvim",
+        -- event = "InsertEnter", -- load only when needed
+        opts = { },
+      },
+    },
+    opts = function(_, opts)
+      opts.sources[1].trigger_chars = { "-" }
+      table.insert(opts.sources, 1, { name = "supermaven" })
+    end,
+  },
+
+  {
+    "github/copilot.vim",
+    -- event = "InsertEnter",
+    config = function()
+      require "configs.copilot"
+    end
+  },
+
+  {
+   'oribarilan/lensline.nvim',
+    tag = '1.0.0', -- or: branch = 'release/1.x' for latest non-breaking updates
+    event = 'LspAttach',
+    config = function()
+      require("lensline").setup()
+    end,
+  }
   -- load local plugin example.nvim
   -- {
   --   dir = "D:/PROJECT/Nvim/example.nvim",
