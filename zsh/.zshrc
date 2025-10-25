@@ -44,12 +44,36 @@ export PATH=$PATH:$HOME/.docker/cli-plugins
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 export PATH=$CLOUDSDK_ROOT_DIR/bin:$PATH
 export PATH="$PATH:$HOME/.dotnet/tools"
+# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
+export PATH="$PATH:$HOME/.rvm/bin"
+
+# pnpm
+export PNPM_HOME="/home/zeindevs/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# starship
+eval "$(starship init zsh)"
+
+# zoxide
+eval "$(zoxide init zsh)"
+if [ "$TMUX" = "" ]; then tmux; fi
+
+# bun completions
+[ -s "/home/zeindevs/.bun/_bun" ] && source "/home/zeindevs/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="archcraft"
+# ZSH_THEME="archcraft"
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME="archcraft"
@@ -113,7 +137,7 @@ zstyle ':omz:update' mode disabled  # disable automatic updates
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
     git
-    zsh-autosuggestions
+    # zsh-autosuggestions
 )
 
 source $ZSH/oh-my-zsh.sh
@@ -206,16 +230,6 @@ alias pacrm="pacman -Slq | fzf --multi --preview 'pacman -Si {1}' | xargs -ro su
 alias yayf="yay -Slq | fzf --multi --preview 'yay -Si {1}'"
 alias yayrm="yay -Slq | fzf --multi --preview 'yay -Si {1}' | xargs -ro yay -Rns"
 
-eval "$(zoxide init zsh)"
-if [ "$TMUX" = "" ]; then tmux; fi
-
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
 # Shopify Hydrogen alias to local projects
 alias h2='$(npm prefix -s)/node_modules/.bin/shopify hydrogen'
 
@@ -224,17 +238,3 @@ alias awsminio="aws --profile minio --endpoint-url http://localhost:9000"
 
 # ESP IDF
 alias esptool="python $HOME/.arduino15/packages/esp32/tools/esptool_py/4.5.1/esptool.py"
-
-# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
-export PATH="$PATH:$HOME/.rvm/bin"
-
-# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
-export PATH="$PATH:$HOME/.rvm/bin"
-
-# pnpm
-export PNPM_HOME="$HOME/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
