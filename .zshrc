@@ -2,50 +2,52 @@
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
 # Path to your Oh My Zsh installation.
-export ZSH=$HOME/.oh-my-zsh
+export ZSH="$HOME/.oh-my-zsh"
 export SANIC_NO_UVLOOP=true
 export SANIC_NO_UJSON=true
 export QT_QPA_PLATFORMTHEME=qt5ct
 export NVM_DIR="${HOME}/.nvm"
-export ANDROID_SDK=/opt/android-sdk
-export ANDROID_NDK=$ANDROID_SDK/ndk/27.1.12297006
-export JAVA_HOME=/usr/lib/jvm/default
+export ANDROID_SDK="/opt/android-sdk"
+export ANDROID_NDK="$ANDROID_SDK/ndk/27.0.12077973"
+export JAVA_HOME="/usr/lib/jvm/default"
 # export JAVA_HOME=${HOME}/graalvm-jdk-21.0.5
-export GOPATH=$HOME/go
-export EMSCRIPTEN_SDK=$HOME/emsdk
+export GOPATH="$HOME/go"
+export EMSCRIPTEN_SDK="$HOME/emsdk"
 export REPO_OS_OVERRIDE=linux
 export WINEPATH=$HOME/wine
-export PSPDEV=/usr/local/pspdev
+export PSPDEV="/usr/local/pspdev"
 export NVM_SYMLINK_CURRENT=true
-export NIX_PATH=$HOME/.nix-defexpr/channels:/nix/var/nix/profiles/per-user/$USER/channels
-export GEM_HOME=$HOME/.local/share/gem
-export CLOUDSDK_ROOT_DIR=/opt/google-cloud-cli
-export CLOUDSDK_PYTHON=/usr/bin/python
-export CLOUDSDK_PYTHON_ARGS='-S -W ignore'
+export NIX_PATH="$HOME/.nix-defexpr/channels:/nix/var/nix/profiles/per-user/$USER/channels"
+export GEM_HOME="$HOME/.local/share/gem" 
+export CLOUDSDK_ROOT_DIR="/opt/google-cloud-cli"
+export CLOUDSDK_PYTHON="/usr/bin/python"
+export CLOUDSDK_PYTHON_ARGS="-S -W ignore"
 export GOOGLE_CLOUD_SDK_HOME=$CLOUDSDK_ROOT_DIR
 export DOTNET_RUNTIME_ID=linux-x64
-export PATH=$PATH:$HOME/.symfony5/bin
-export PATH=$PATH:$EMSCRIPTEN_SDK
-export PATH=$PATH:$EMSCRIPTEN_SDK/upstream/emscripten
-export PATH=$PATH:$PSPDEV/bin
-export PATH=$PATH:$JAVA_HOME/bin
-export PATH=$PATH:$HOME/.gradle/wrapper/dists/gradle-8.14.3-bin/cv11ve7ro1n3o1j4so8xd9n66/gradle-8.14.3/bin
-export PATH=$PATH:$GOPATH/bin
-export PATH=$PATH:$ANDROID_SDK/tools/bin
-export PATH=$PATH:$ANDROID_SDK/platform-tools
-export PATH=$PATH:$HOME/flutter/bin
-export PATH=$PATH:$HOME/.local/bin
-export PATH=$PATH:$HOME/.cargo/bin
-export PATH=$PATH:$HOME/.local/share/gem/ruby/3.3.0/bin
-export PATH=$PATH:$WINEPATH/bin
-export PATH=$PATH:$HOME/.docker/cli-plugins
-# export PATH=$PATH:$HOME/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin
-# export PATH=$PATH:$HOME/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-export PATH=$CLOUDSDK_ROOT_DIR/bin:$PATH
+export CHROME_EXECUTABLE="/usr/bin/google-chrome-stable"
+export PATH="$PATH:$HOME/.symfony5/bin"
+export PATH="$PATH:$EMSCRIPTEN_SDK"
+export PATH="$PATH:$EMSCRIPTEN_SDK/upstream/emscripten"
+export PATH="$PATH:$PSPDEV/bin"
+export PATH="$PATH:$JAVA_HOME/bin"
+export PATH="$PATH:$HOME/.gradle/wrapper/dists/gradle-8.14.3-bin/cv11ve7ro1n3o1j4so8xd9n66/gradle-8.14.3/bin"
+export PATH="$PATH:$GOPATH/bin"
+export PATH="$PATH:$ANDROID_SDK/tools/bin"
+export PATH="$PATH:$ANDROID_SDK/platform-tools"
+export PATH="$PATH:$HOME/flutter/bin"
+export PATH="$PATH:$HOME/.local/bin"
+export PATH="$PATH:$HOME/.cargo/bin"
+export PATH="$PATH:$HOME/.local/share/gem/ruby/3.3.0/bin"
+export PATH="$PATH:$WINEPATH/bin"
+export PATH="$PATH:$HOME/.docker/cli-plugins"
+# export PATH="$PATH:$HOME/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin"
+# export PATH="$PATH:$HOME/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin"
+export PATH="$PATH:${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
+export PATH="$PATH:$CLOUDSDK_ROOT_DIR/bin"
 export PATH="$PATH:$HOME/.dotnet/tools"
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 export PATH="$PATH:$HOME/.rvm/bin"
+export PATH="$PATH:$HOME/.pub-cache/bin"
 
 # pnpm
 export PNPM_HOME="/home/zeindevs/.local/share/pnpm"
@@ -136,8 +138,8 @@ zstyle ':omz:update' mode disabled  # disable automatic updates
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
-    git
-    # zsh-autosuggestions
+  git
+  zsh-autosuggestions
 )
 
 source $ZSH/oh-my-zsh.sh
@@ -211,12 +213,18 @@ alias lg='ls -l --group-directories-first'
 # rm
 alias rmf='rm -rf'
 
+# du
+alias dush='du -h -d 1 | sort -h'
+
 # git
 alias gcl='git clone --depth 1'
 alias gi='git init'
 alias ga='git add'
 alias gc='git commit -m'
 alias gp='git push origin main'
+
+# lazygit
+alias lzg='lazygit'
 
 # xclip
 alias xcp='xclip -selection clipboard'
