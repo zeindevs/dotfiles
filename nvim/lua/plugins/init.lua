@@ -99,24 +99,26 @@ return {
     -- }
   },
 
-  -- multicursors
-  -- {
-  --   "smoka7/multicursors.nvim",
-  --   event = "VeryLazy",
-  --   dependencies = {
-  --     "nvimtools/hydra.nvim",
-  --   },
-  --   opts = {},
-  --   cmd = {
-  --     "MCstart",
-  --     "MCvisual",
-  --     "MCclear",
-  --     "MCpattern",
-  --     "MCvisualPattern",
-  --     "MCunderCursor",
-  --   },
-  --   keys = {},
-  -- },
+  {
+    "mg979/vim-visual-multi",
+    event = "VeryLazy",
+    init = function()
+      -- Optional: customize behavior
+      vim.g.VM_maps = {
+        ["Find Under"] = "<M-n>",
+        ["Find Subword Under"] = "<M-n>",
+        ["Select All"] = "<M-a>",
+        ["Skip Region"] = "<M-x>",
+        ["Remove Region"] = "<M-p>",
+        ["Undo"] = "u",
+        ["Redo"] = "<C-r>",
+      }
+
+      -- Optional: make cursors more visible
+      vim.g.VM_theme = "purplegray"
+      vim.g.VM_highlight_matches = "underline"
+    end,
+  },
 
   -- HTTP REST-Client Interface
   {
@@ -198,7 +200,7 @@ return {
       "nvim-neotest/neotest-python",
       "fredrikaverpil/neotest-golang",
       "arthur944/neotest-bun",
-      "olimorris/neotest-phpunit"
+      "olimorris/neotest-phpunit",
     },
     config = function()
       require("neotest").setup {
@@ -209,7 +211,7 @@ return {
             args = { "-count=1" },
           },
           require "neotest-bun",
-          require "neotest-phpunit"
+          require "neotest-phpunit",
         },
       }
     end,
@@ -238,7 +240,7 @@ return {
       {
         "supermaven-inc/supermaven-nvim",
         -- event = "InsertEnter", -- load only when needed
-        opts = { },
+        opts = {},
       },
     },
     opts = function(_, opts)
@@ -252,17 +254,17 @@ return {
     -- event = "InsertEnter",
     config = function()
       require "configs.copilot"
-    end
+    end,
   },
 
   {
-   'oribarilan/lensline.nvim',
-    tag = '1.0.0', -- or: branch = 'release/1.x' for latest non-breaking updates
-    event = 'LspAttach',
+    "oribarilan/lensline.nvim",
+    tag = "1.0.0", -- or: branch = 'release/1.x' for latest non-breaking updates
+    event = "LspAttach",
     config = function()
       require("lensline").setup()
     end,
-  }
+  },
   -- load local plugin example.nvim
   -- {
   --   dir = "D:/PROJECT/Nvim/example.nvim",

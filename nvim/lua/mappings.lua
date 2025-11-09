@@ -11,6 +11,7 @@ map("n", "<leader>ca", ":lua vim.lsp.buf.code_action()<CR>", { desc = "LSP Code 
 map("n", "<leader>gd", ":lua vim.lsp.buf.definition()<CR>", { desc = "LSP go to definition", silent = true })
 
 map("n", "<leader>lg", "<cmd>LazyGit<CR>", { desc = "LazyGit" })
+map("n", "<leader>lr", ":LspRestart<CR>", { desc = "LspRestart"})
 
 -- telescope
 map("n", "<leader>fd", "<cmd>Telescope lsp_definitions<CR>", { desc = "telescope find definitions" })
