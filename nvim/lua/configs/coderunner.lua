@@ -7,6 +7,7 @@ local options = {
     python = "python -u",
     javascript = "node",
     typescript = "tsx",
+    php = "php",
     go = "go run",
     lua = "lua",
     zig = "zig run",
@@ -17,5 +18,4 @@ local options = {
     },
   },
 }
-
 return options

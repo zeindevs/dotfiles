@@ -1,13 +1,12 @@
-
 -- load defaults i.e lua_lsp
 require("nvchad.configs.lspconfig").defaults()
 
 -- EXAMPLE
 local servers = {
-  html = {
-    filetypes = { "html", "ejs" },
-  },
-  cssls = {},
+  -- html = {
+  --   filetypes = { "html", "ejs" },
+  -- },
+  -- cssls = {},
   gopls = {},
   rust_analyzer = {},
   intelephense = {},
@@ -34,9 +33,8 @@ local servers = {
   ruff = {},
   ts_ls = {},
   prismals = {},
-  -- java_language_server = {
-  --   cmd = { "/home/zeindevs/.local/share/nvim/mason/bin/java-language-server" }
-  -- },
+  -- jdtls = {},
+  -- jls = {},
   -- kotlin_language_server = {},
   omnisharp = {
     cmd = { "OmniSharp" }, -- or the full path if not in PATH
@@ -49,7 +47,7 @@ local servers = {
     analyze_open_documents_only = false,
   },
   bashls = {},
-  svelte = {},
+  -- svelte = {},
   cmake = {},
   jsonls = {
     settings = {
@@ -59,11 +57,9 @@ local servers = {
       },
     },
   },
+  yamlls = {},
   templ = {},
-  -- slint_lsp = {
-  --   cmd = { "slint-lsp" },
-  --   filetypes = { "slint" },
-  -- },
+  slint_lsp = {},
   buf_ls = {},
   asm_lsp = {},
   ols = {},
@@ -76,6 +72,15 @@ local servers = {
     cmd = { "qmlls" },
     filetypes = { "qml" },
   },
+  glsl_analyzer = {},
+  texlab = {},
+  tinymist = {},
+  mini_ls = {
+    cmd = { "mini_ls" },
+    filetypes = { "mini" },
+  },
+  vala_ls = {},
+  dockerls = {}
 }
 
 local nvlsp = require "nvchad.configs.lspconfig"
@@ -89,5 +94,3 @@ for name, opts in pairs(servers) do
 end
 
 vim.diagnostic.config { virtual_text = false }
-
-require "configs.init"

@@ -18,6 +18,12 @@ return {
     "b0o/schemastore.nvim",
   },
 
+  -- test new blink
+  {
+    enabled = false,
+    import = "nvchad.blink.lazyspec",
+  },
+
   {
     "nvim-treesitter/nvim-treesitter",
     opts = {
@@ -40,15 +46,12 @@ return {
         "typescript",
         "javascript",
       },
-
       -- highlight= {
       --   enable = true,
       -- }
-
       -- autotag = {
       --   enable = true,
       -- },
-
       -- indent = {
       --   enable = true,
       -- }
@@ -72,12 +75,6 @@ return {
     end,
   },
 
-  -- Test Runner for neovim
-  -- {
-  --   "klen/nvim-test",
-  --   opts = require "configs.nvimtest",
-  -- },
-
   -- lazygit
   {
     "kdheepak/lazygit.nvim",
@@ -92,86 +89,80 @@ return {
     dependencies = {
       "nvim-lua/plenary.nvim",
     },
-    -- setting the keybinding for LazyGit with "keys" is recommended in
-    -- order to load the plugin when the command is run for the first time
-    -- keys = {
-    --   { "<leader>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" }
-    -- }
   },
 
   {
     "mg979/vim-visual-multi",
     event = "VeryLazy",
-    init = function()
-      -- Optional: customize behavior
-      vim.g.VM_maps = {
-        ["Find Under"] = "<M-n>",
-        ["Find Subword Under"] = "<M-n>",
-        ["Select All"] = "<M-a>",
-        ["Skip Region"] = "<M-x>",
-        ["Remove Region"] = "<M-p>",
-        ["Undo"] = "u",
-        ["Redo"] = "<C-r>",
-      }
-
-      -- Optional: make cursors more visible
-      vim.g.VM_theme = "purplegray"
-      vim.g.VM_highlight_matches = "underline"
-    end,
   },
 
   -- HTTP REST-Client Interface
   {
     "mistweaverco/kulala.nvim",
-    config = function()
-      require "configs.kulala"
-    end,
+    ft = { "http", "rest" },
+    opts = {
+      global_keymaps = true,
+      global_keymaps_prefix = "<leader>R",
+      kulala_keymaps_prefix = "",
+    },
   },
-
-  -- {
-  --   "rest-nvim/rest.nvim",
-  --   config = function()
-  --     require("rest-nvim").setup {}
-  --   end,
-  -- },
 
   -- Code Runner
   {
     "CRAG666/code_runner.nvim",
+    event = "VeryLazy",
     opts = require "configs.coderunner",
+    config = function()
+      require("code_runner").setup {}
+    end,
   },
 
   {
     "windwp/nvim-ts-autotag",
+    event = "InsertEnter",
+    config = function()
+      require("nvim-ts-autotag").setup {}
+    end,
   },
 
-  "linux-cultist/venv-selector.nvim",
-  dependencies = {
-    "neovim/nvim-lspconfig",
-    "nvim-telescope/telescope.nvim",
-    "mfussenegger/nvim-dap-python",
+  {
+    "linux-cultist/venv-selector.nvim",
+    dependencies = {
+      "neovim/nvim-lspconfig",
+      "nvim-telescope/telescope.nvim",
+    },
+    event = "VeryLazy",
+    config = function()
+      require("venv-selector").setup {}
+    end,
   },
-  event = "VeryLazy", -- Optional: needed only if you want to type `:VenvSelect` without a keymapping
 
   -- nvim-dap
   {
     "mfussenegger/nvim-dap",
+    event = "VeryLazy",
     dependencies = {
       "leoluz/nvim-dap-go",
       "rcarriga/nvim-dap-ui",
       "nvim-neotest/nvim-nio",
     },
+    config = function()
+      require "configs.dap"
+    end,
   },
 
   -- markdown
-  {
-    "MeanderingProgrammer/render-markdown.nvim",
-    dependencies = {
-      "nvim-treesitter/nvim-treesitter",
-      "echasnovski/mini.nvim",
-    },
-    opts = {},
-  },
+  -- {
+  --   "MeanderingProgrammer/render-markdown.nvim",
+  --   dependencies = {
+  --     "nvim-treesitter/nvim-treesitter",
+  --     "echasnovski/mini.nvim",
+  --   },
+  --   opts = {},
+  --   config = function()
+  --     require("render-markdown").setup {}
+  --   end,
+  -- },
 
   -- flutter/dart
   {
@@ -181,10 +172,13 @@ return {
       "nvim-lua/plenary.nvim",
       "stevearc/dressing.nvim", -- optional for vim.ui.select
     },
-    config = true,
+    config = function()
+      require("flutter-tools").setup {}
+    end,
   },
 
   {
+    -- enabled = false,
     "wakatime/vim-wakatime",
     lazy = false,
   },
@@ -201,6 +195,7 @@ return {
       "fredrikaverpil/neotest-golang",
       "arthur944/neotest-bun",
       "olimorris/neotest-phpunit",
+      "orjangj/neotest-ctest",
     },
     config = function()
       require("neotest").setup {
@@ -212,59 +207,240 @@ return {
           },
           require "neotest-bun",
           require "neotest-phpunit",
+          require "neotest-ctest",
         },
       }
     end,
   },
 
-  {
-    "onsails/lspkind.nvim",
-    event = "VeryLazy",
-    config = function()
-      require "configs.lspkind"
-    end,
-  },
+  -- {
+  --   "onsails/lspkind.nvim",
+  --   event = "VeryLazy",
+  --   config = function()
+  --     require "configs.lspkind"
+  --   end,
+  -- },
 
   {
     "rachartier/tiny-inline-diagnostic.nvim",
     event = "VeryLazy", -- Or `LspAttach`
     priority = 1000, -- needs to be loaded in first
     config = function()
-      require "configs.tiny-inline-diagnostic"
+      require("tiny-inline-diagnostic").setup {}
     end,
   },
 
   {
-    "hrsh7th/nvim-cmp",
-    dependencies = {
-      {
-        "supermaven-inc/supermaven-nvim",
-        -- event = "InsertEnter", -- load only when needed
-        opts = {},
-      },
-    },
-    opts = function(_, opts)
-      opts.sources[1].trigger_chars = { "-" }
-      table.insert(opts.sources, 1, { name = "supermaven" })
-    end,
-  },
-
-  {
-    "github/copilot.vim",
-    -- event = "InsertEnter",
+    enabled = false,
+    "supermaven-inc/supermaven-nvim",
+    event = "InsertEnter",
     config = function()
-      require "configs.copilot"
+      require("supermaven-nvim").setup {}
     end,
   },
+
+  -- {
+  --   "github/copilot.vim",
+  --   -- event = "InsertEnter",
+  --   config = function()
+  --     require("copilot").setup {}
+  --   end,
+  -- },
 
   {
     "oribarilan/lensline.nvim",
-    tag = "1.0.0", -- or: branch = 'release/1.x' for latest non-breaking updates
+    tag = "1.0.0",
     event = "LspAttach",
     config = function()
       require("lensline").setup()
     end,
   },
+
+  {
+    "kristijanhusak/vim-dadbod-ui",
+    dependencies = {
+      { "tpope/vim-dadbod", lazy = true },
+      -- { 'kristijanhusak/vim-dadbod-completion', ft = { 'sql', 'mysql', 'plsql' }, lazy = true }, -- Optional
+    },
+    cmd = {
+      "DBUI",
+      "DBUIToggle",
+      "DBUIAddConnection",
+      "DBUIFindBuffer",
+    },
+    init = function()
+      vim.g.db_ui_use_nerd_fonts = 1
+    end,
+  },
+
+  {
+    "folke/noice.nvim",
+    enabled = false,
+    event = "VeryLazy",
+    opts = {
+      max_width = 120,
+    },
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      -- "rcarriga/nvim-notify",
+    },
+    config = function()
+      require("noice").setup {
+        presets = {
+          bottom_search = true,
+          command_palette = true,
+          long_message_to_split = true,
+          inc_rename = false,
+          lsp_doc_border = false,
+        },
+      }
+    end,
+  },
+
+  {
+    "hedyhli/outline.nvim",
+    event = "VeryLazy",
+    config = function()
+      require("outline").setup {}
+    end,
+  },
+
+  {
+    "stevearc/oil.nvim",
+    opts = {},
+    dependencies = { { "nvim-mini/mini.icons", opts = {} } },
+    lazy = false,
+  },
+
+  {
+    "MagicDuck/grug-far.nvim",
+    event = "VeryLazy",
+    config = function()
+      require("grug-far").setup {}
+    end,
+  },
+
+  -- {
+  --   "nickjvandyke/opencode.nvim",
+  --   event = "VeryLazy",
+  --   version = "*", -- Latest stable release
+  --   dependencies = {
+  --     {
+  --       -- `snacks.nvim` integration is recommended, but optional
+  --       ---@module "snacks" <- Loads `snacks.nvim` types for configuration intellisense
+  --       "folke/snacks.nvim",
+  --       optional = true,
+  --       opts = {
+  --         input = {}, -- Enhances `ask()`
+  --         picker = { -- Enhances `select()`
+  --           actions = {
+  --             opencode_send = function(...)
+  --               return require("opencode").snacks_picker_send(...)
+  --             end,
+  --           },
+  --           win = {
+  --             input = {
+  --               keys = {
+  --                 ["<a-a>"] = { "opencode_send", mode = { "n", "i" } },
+  --               },
+  --             },
+  --           },
+  --         },
+  --       },
+  --     },
+  --   },
+  --   config = function()
+  --     vim.g.opencode_opts = {
+  --       -- Your configuration, if any; goto definition on the type or field for details
+  --     }
+  --
+  --     vim.o.autoread = true -- Required for `opts.events.reload`
+  --
+  --     -- Recommended/example keymaps
+  --     vim.keymap.set({ "n", "x" }, "<C-a>", function()
+  --       require("opencode").ask("@this: ", { submit = true })
+  --     end, { desc = "Ask opencode…" })
+  --     vim.keymap.set({ "n", "x" }, "<C-x>", function()
+  --       require("opencode").select()
+  --     end, { desc = "Execute opencode action…" })
+  --     vim.keymap.set({ "n", "t" }, "<C-.>", function()
+  --       require("opencode").toggle()
+  --     end, { desc = "Toggle opencode" })
+  --
+  --     vim.keymap.set({ "n", "x" }, "go", function()
+  --       return require("opencode").operator "@this "
+  --     end, { desc = "Add range to opencode", expr = true })
+  --     vim.keymap.set("n", "goo", function()
+  --       return require("opencode").operator "@this " .. "_"
+  --     end, { desc = "Add line to opencode", expr = true })
+  --
+  --     vim.keymap.set("n", "<S-C-u>", function()
+  --       require("opencode").command "session.half.page.up"
+  --     end, { desc = "Scroll opencode up" })
+  --     vim.keymap.set("n", "<S-C-d>", function()
+  --       require("opencode").command "session.half.page.down"
+  --     end, { desc = "Scroll opencode down" })
+  --
+  --     -- You may want these if you use the opinionated `<C-a>` and `<C-x>` keymaps above — otherwise consider `<leader>o…` (and remove terminal mode from the `toggle` keymap)
+  --     vim.keymap.set("n", "+", "<C-a>", { desc = "Increment under cursor", noremap = true })
+  --     vim.keymap.set("n", "-", "<C-x>", { desc = "Decrement under cursor", noremap = true })
+  --   end,
+  -- },
+
+  {
+    "dmtrKovalenko/fff.nvim",
+    build = function()
+      -- this will download prebuild binary or try to use existing rustup toolchain to build from source
+      -- (if you are using lazy you can use gb for rebuilding a plugin if needed)
+      require("fff.download").download_or_build_binary()
+    end,
+    -- if you are using nixos
+    -- build = "nix run .#release",
+    opts = { -- (optional)
+      debug = {
+        enabled = true, -- we expect your collaboration at least during the beta
+        show_scores = true, -- to help us optimize the scoring system, feel free to share your scores!
+      },
+    },
+    -- No need to lazy-load with lazy.nvim.
+    -- This plugin initializes itself lazily.
+    lazy = false,
+    keys = {
+      {
+        "ff", -- try it if you didn't it is a banger keybinding for a picker
+        function()
+          require("fff").find_files()
+        end,
+        desc = "FFFind files",
+      },
+      {
+        "fg",
+        function()
+          require("fff").live_grep()
+        end,
+        desc = "LiFFFe grep",
+      },
+      {
+        "fz",
+        function()
+          require("fff").live_grep {
+            grep = {
+              modes = { "fuzzy", "plain" },
+            },
+          }
+        end,
+        desc = "Live fffuzy grep",
+      },
+      {
+        "fc",
+        function()
+          require("fff").live_grep { query = vim.fn.expand "<cword>" }
+        end,
+        desc = "Search current word",
+      },
+    },
+  },
+
   -- load local plugin example.nvim
   -- {
   --   dir = "D:/PROJECT/Nvim/example.nvim",
