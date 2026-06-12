@@ -5,7 +5,7 @@
 /*****----- Configuration -----*****/
 configuration {
 	modi:                       "window";
-    show-icons:                 false;
+    show-icons:                 true;
     display-drun:               " Apps";
     display-run:                " Run";
     display-filebrowser:        " Files";
