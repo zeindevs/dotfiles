@@ -1,3 +1,6 @@
+HISTSIZE=10000000
+SAVEHIST=10000000
+
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
@@ -7,8 +10,8 @@ export SANIC_NO_UVLOOP=true
 export SANIC_NO_UJSON=true
 export QT_QPA_PLATFORMTHEME=qt5ct
 export NVM_DIR="${HOME}/.nvm"
-export ANDROID_SDK="/opt/android-sdk"
-export ANDROID_NDK="$ANDROID_SDK/ndk/27.0.12077973"
+export ANDROID_HOME="/opt/android-sdk"
+export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.0.12077973"
 export JAVA_HOME="/usr/lib/jvm/default"
 # export JAVA_HOME=${HOME}/graalvm-jdk-21.0.5
 export GOPATH="$HOME/go"
@@ -25,6 +28,9 @@ export CLOUDSDK_PYTHON_ARGS="-S -W ignore"
 export GOOGLE_CLOUD_SDK_HOME=$CLOUDSDK_ROOT_DIR
 export DOTNET_RUNTIME_ID=linux-x64
 export CHROME_EXECUTABLE="/usr/bin/google-chrome-stable"
+export PKG_CONFIG_PATH="/usr/lib/pkgconfig:/usr/local/lib/pkgconfig:/usr/local/share/pkgconfig"
+export PLATFORMIO_DIR="$HOME/.platformio"
+export XDG_DATA_DIRS="/usr/share:/usr/local/share"
 export PATH="$PATH:$HOME/.symfony5/bin"
 export PATH="$PATH:$EMSCRIPTEN_SDK"
 export PATH="$PATH:$EMSCRIPTEN_SDK/upstream/emscripten"
@@ -32,30 +38,34 @@ export PATH="$PATH:$PSPDEV/bin"
 export PATH="$PATH:$JAVA_HOME/bin"
 export PATH="$PATH:$HOME/.gradle/wrapper/dists/gradle-8.14.3-bin/cv11ve7ro1n3o1j4so8xd9n66/gradle-8.14.3/bin"
 export PATH="$PATH:$GOPATH/bin"
-export PATH="$PATH:$ANDROID_SDK/tools/bin"
-export PATH="$PATH:$ANDROID_SDK/platform-tools"
+export PATH="$PATH:$ANDROID_HOME/tools/bin"
+export PATH="$PATH:$ANDROID_HOME/platform-tools"
 export PATH="$PATH:$HOME/flutter/bin"
 export PATH="$PATH:$HOME/.local/bin"
 export PATH="$PATH:$HOME/.cargo/bin"
 export PATH="$PATH:$HOME/.local/share/gem/ruby/3.3.0/bin"
 export PATH="$PATH:$WINEPATH/bin"
 export PATH="$PATH:$HOME/.docker/cli-plugins"
-# export PATH="$PATH:$HOME/.arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin"
-# export PATH="$PATH:$HOME/.arduino15/packages/arduino/tools/avrdude/6.3.0-arduino17/bin"
+export PATH="$PATH:$HOME/.platformio/packages/toolchain-atmelavr/bin"
 export PATH="$PATH:${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
 export PATH="$PATH:$CLOUDSDK_ROOT_DIR/bin"
 export PATH="$PATH:$HOME/.dotnet/tools"
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 export PATH="$PATH:$HOME/.rvm/bin"
 export PATH="$PATH:$HOME/.pub-cache/bin"
+export PATH="$PATH:$HOME/.platformio/penv/bin"
+export PATH="$PATH:$HOME/.wakatime"
+export PATH="$PATH:$HOME/.config/composer/vendor/bin"
 
 # pnpm
-export PNPM_HOME="/home/zeindevs/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+
+# source <(fzf --zsh)
 
 # starship
 eval "$(starship init zsh)"
@@ -65,7 +75,7 @@ eval "$(zoxide init zsh)"
 if [ "$TMUX" = "" ]; then tmux; fi
 
 # bun completions
-[ -s "/home/zeindevs/.bun/_bun" ] && source "/home/zeindevs/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -204,7 +214,7 @@ alias ohmyzsh="thunar ~/.oh-my-zsh"
 # ls
 alias l='ls -lh'
 alias ll='ls -lah'
-alias llr='ls -lhtr'
+alias llr='ls -lahtr --time-style=long-iso'
 alias la='ls -A'
 alias lm='ls -m'
 alias lr='ls -R'
@@ -246,3 +256,14 @@ alias awsminio="aws --profile minio --endpoint-url http://localhost:9000"
 
 # ESP IDF
 alias esptool="python $HOME/.arduino15/packages/esp32/tools/esptool_py/4.5.1/esptool.py"
+
+# IP addr
+alias ipaddr='ip -o -4 addr show wlan0 | awk "{print \$4}" | cut -d/ -f1'
+
+# Go task
+alias task='go-task'
+
+export PATH=$(echo -n $PATH | awk -v RS=: -v ORS=: '!($0 in a) {a[$0]; print}')
+
+# Load Angular CLI autocompletion.
+source <(ng completion script)
