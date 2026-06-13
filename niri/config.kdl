@@ -12,8 +12,8 @@ environment {
 // https://niri-wm.github.io/niri/Configuration:-Input
 input {
     keyboard {
-        //repeat-delay 200
-        //repeat-rate 35
+        // repeat-delay 200
+        // repeat-rate 35
         xkb {
             // You can set rules, model, layout, variant and options.
             // For more information, see xkeyboard-config(7).
@@ -179,7 +179,7 @@ layout {
         //
         // The focus ring only draws around the active window, so the only place
         // where you can see its inactive-color is on other monitors.
-        inactive-color "#505050"
+        inactive-color "#222226"
 
         // You can also use gradients. They take precedence over solid colors.
         // Gradients are rendered the same as CSS linear-gradient(angle, from, to).
@@ -205,7 +205,7 @@ layout {
 
         width 2
         active-color "#ffaf00"
-        inactive-color "#505050"
+        inactive-color "#222226"
 
         // Color of the border around windows that request your attention.
         urgent-color "#ab4642"
@@ -332,20 +332,31 @@ window-rule {
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
-// window-rule {
+window-rule {
     // This app-id regular expression will work for both:
     // - host Firefox (app-id is "firefox")
     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
-    // match app-id=r#"^brave$"# title="^Picture-in-Picture$"
-    // open-floating true
-// }
+    match app-id="firefox" title="^Picture-in-Picture"
+    match app-id="brave-browser" title="^Picture-in-Picture"
+    match app-id="org.pulseaudio.pavucontrol"
+    match app-id="org.kde.kdeconnect.app"
+    match app-id="xfce-polkit"
+    match app-id="Pinentry-gtk"
+    match app-id="viewnior"
+    // match app-id="xarchiver"
+    match title="galculator"
+    match title="^Rename"
+    match title="File Operation Progress"
+
+    open-floating true
+}
 
 // workspace "a" {}
 // workspace "b" {}
 // workspace "c" {}
 
 window-rule {
-    geometry-corner-radius 4
+    geometry-corner-radius 10
     clip-to-geometry true
 }
 
@@ -358,11 +369,11 @@ window-rule {
 
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
-/-window-rule {
+window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
 
-    block-out-from "screen-capture"
+    // block-out-from "screen-capture"
 
     // Use this instead if you want them visible on third-party screenshot tools.
     block-out-from "screencast"
@@ -371,7 +382,7 @@ window-rule {
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 10
     clip-to-geometry true
 }
 
@@ -401,7 +412,7 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Mod+Shift+M hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "swaylock -c 000000"; }
     Mod+Space hotkey-overlay-title="Rofi drun" { spawn-sh "rofi -show drun"; }
-    Mod+E hotkey-overlay-title="Rofi emoji" { spawn-sh "rofi -show emoji"; }
+    // Mod+E hotkey-overlay-title="Rofi emoji" { spawn-sh "rofi -show emoji"; }
     // Mod+Space hotkey-overlay-title="Open a Launcher" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
     // Mod+S hotkey-overlay-title="Open a Control center" { spawn-sh "qs -c noctalia-shell ipc call controlCenter toggle"; }
     // Mod+Comma hotkey-overlay-title="Open a Settings" { spawn-sh "qs -c noctalia-shell ipc call settings toggle"; }
