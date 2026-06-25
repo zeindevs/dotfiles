@@ -276,8 +276,9 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 spawn-sh-at-startup "swaybg -m fill -i ~/Pictures/wallpapers/noctalia.png"
-spawn-sh-at-startup "swayidle -w timeout 601 'niri msg action power-off-monitors' timeout 600 'swaylock -c 000000 -f' before-sleep 'swaylock -c 000000 -f'"
+spawn-sh-at-startup "swayidle -w timeout 900 'systemctl suspend' timeout 601 'niri msg action power-off-monitors' timeout 600 'swaylock -c 000000 -f' before-sleep 'swaylock -c 000000 -f'"
 spawn-sh-at-startup "wlsunset -T 4500"
+spawn-sh-at-startup "nm-applet"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -301,7 +302,7 @@ prefer-no-csd
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Pictures/Screenshots/Screenshot-%Y-%m-%d %H-%M-%S.png"
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
@@ -343,7 +344,10 @@ window-rule {
     match app-id="xfce-polkit"
     match app-id="Pinentry-gtk"
     match app-id="viewnior"
-    // match app-id="xarchiver"
+    match app-id="feh"
+    match app-id="blueman-manager"
+    match app-id="nm-connection-editor"
+    match app-id="xarchiver"
     match title="galculator"
     match title="^Rename"
     match title="File Operation Progress"
@@ -662,7 +666,7 @@ binds {
     // Mod+Shift+Space { switch-layout "prev"; }
 
     Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
+    Shift+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may
