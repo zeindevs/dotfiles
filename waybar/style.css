@@ -1,3 +1,9 @@
+@define-color bgdark #222226;
+@define-color bgcard #38383b;
+@define-color bglight #fafafa;
+@define-color bgmuted #adadaf;
+@define-color bgaccent #ffaf00;
+
 * {
   font-family:
     JetBrains Mono,
@@ -9,9 +15,9 @@
 }
 
 window#waybar {
-  background-color: #222226;
-  /* border-bottom: 3px solid #3a3a3a; */
-  color: #fafafa;
+  background-color: @bgdark;
+  /* border-bottom: 1px solid @bgcard; */
+  color: @bglight;
   transition-property: background-color;
   transition-duration: 0.5s;
 }
@@ -20,14 +26,13 @@ window#waybar.hidden {
   opacity: 0.2;
 }
 
-/*
 window#waybar.empty {
-    background-color: transparent;
+  background-color: transparent;
 }
+
 window#waybar.solo {
-    background-color: #fafafa;
+  background-color: @bglight;
 }
-*/
 
 window#waybar.termite {
 }
@@ -37,13 +42,10 @@ window#waybar.chromium {
 }
 
 button {
-  /* Use box-shadow instead of border so the text isn't offset */
-  /* Avoid rounded borders under each button name */
   border: none;
   border-radius: 0;
 }
 
-/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
 button:hover {
   background: inherit;
 }
@@ -57,13 +59,9 @@ menu {
 menuitem {
 }
 
-/* you can set a style on hover for any module like this */
-#pulseaudio:hover {
-}
-
 #workspaces button {
   padding: 0 4px;
-  color: #adadaf;
+  color: @bgcard;
 }
 
 #workspaces button:hover {
@@ -71,11 +69,11 @@ menuitem {
 
 #workspaces button.focused,
 #workspaces button.active {
-  color: #fafafa;
+  color: @bglight;
 }
 
 #workspaces button.urgent {
-  color: #ffaf00;
+  color: @bgaccent;
 }
 
 #cpu,
@@ -84,6 +82,7 @@ menuitem {
 #disk,
 #mpd,
 #network,
+#bluetooth,
 #pulseaudio,
 #backlight,
 #battery,
@@ -91,9 +90,9 @@ menuitem {
 #clock,
 #custom-power {
   padding: 0px 10px 0 6px;
-  color: #fafafa;
+  color: @bglight;
   border-radius: 8px;
-  background-color: #38383b;
+  background-color: @bgcard;
 }
 
 #window,
@@ -101,12 +100,10 @@ menuitem {
   margin: 0 4px;
 }
 
-/* If workspaces is the leftmost module, omit left margin */
 .modules-left > widget:first-child > #workspaces {
   margin-left: 0;
 }
 
-/* If workspaces is the rightmost module, omit right margin */
 .modules-right > widget:last-child > #workspaces {
   margin-right: 0;
 }
@@ -119,20 +116,6 @@ menuitem {
 
 #battery.charging,
 #battery.plugged {
-}
-
-@keyframes blink {
-  to {
-  }
-}
-
-/* Using steps() instead of linear as a timing function to limit cpu usage */
-#battery.critical:not(.charging) {
-  animation-name: blink;
-  animation-duration: 0.5s;
-  animation-timing-function: steps(12);
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
 }
 
 #cpu {
@@ -151,14 +134,26 @@ menuitem {
 }
 
 #network.disconnected {
-  color: #adadaf;
+  color: @bgmuted;
+}
+
+#bluetooth {
+  padding: 0px 8px 0 6px;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: @bgmuted;
 }
 
 #pulseaudio {
 }
 
 #pulseaudio.muted {
-  color: #adadaf;
+  color: @bgmuted;
+}
+
+#pulseaudio:hover {
 }
 
 #temperature {
@@ -184,16 +179,10 @@ menuitem {
   padding: 0px 12px 0 8px;
 }
 
-#mpd.disconnected {
-  color: #adadaf;
-}
-
-#mpd.stopped {
-  color: #adadaf;
-}
-
+#mpd.disconnected,
+#mpd.stopped,
 #mpd.paused {
-  color: #adadaf;
+  color: @bgmuted;
 }
 
 #custom-power {
